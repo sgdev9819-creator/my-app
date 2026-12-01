@@ -269,15 +269,15 @@ transition: all 0.5s ease;
     color:transparent;
 }
 
+.animation-slide-down{
+    animation: slidein 1s ease forwards;
+}
 
 
 
-
-
-
-
-
-
+.cart-trxt{
+        animation: item 1s ease forwards;
+}
 
 
 /*Global cart style*/
@@ -299,12 +299,57 @@ transition: all 0.5s ease;
 }
 
 
+.cart-1{
+    margin-top: 10rem;
+   padding: 0px;
+    height: 30rem;
+   
+    
+}
 
 
+.dropdown{
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    opacity: 1;
+    visibility: visible;
+    animation: reverse-view 0.5s ease forwards;
+    position: absolute;
+    top:11.5rem;
+    z-index: 9;
+    width: max-content;
+}
+@keyframes reverse-view{
+    0%{
+    opacity: 0;
+    visibility: hidden;
+    height: 0px;
+    }100%{
+     opacity: 1;
+     visibility: visible;
+     height: 300px;
+     
+    }
+}
+.not-dropdown{
+    opacity: 0;
+    visibility: hidden;
+    animation: alternate-view;
 
-
-
-
+}
+@keyframes  alternate-view{
+    0%{
+    opacity: 1;
+    visibility: visible;
+    height: 300px;
+    }100%{
+     opacity: 0;
+     visibility: hidden;
+     height: 0px;
+     
+    }
+}
 
 /*Mac section*/
 .mac1{
@@ -331,7 +376,7 @@ transition: all 0.5s ease;
    
     flex: 0 0 auto;
     width: 110px;
-    height: 163px;
+    height: 173px;
     object-fit: cover;
     justify-content: center;
     align-items: center;

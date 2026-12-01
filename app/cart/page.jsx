@@ -31,18 +31,18 @@ key={item.cartkey}
 className="w-full flex flex-row gap-4 shrink-0 border-b border-white/20  h-[60px] "
 >
     <img src={item.image} alt={item.id} className="w-16 h-16 object-contain rounded-[2px] p-[0.5rem] relative" />
-    <div className="flex flex-row  gap-[50%] w-full">
-    <div className="flex flex-col gap-[20px] w-[300px]"> 
+    <div className="flex flex-row  gap-[50%] w-full ">
+    <div className="flex flex-col gap-[14px] w-[300px] text-white/90 font-light "> 
       <h3 className="text-[15px] text-white font-normal">
         {item.name}
     </h3>
-      
+      <p className="text-[12px]">${item.tag}</p>
     </div>
      <button
     onClick={()=> removeCart(item.cartkey)}
-    className="border-none text-white relative mr-0 right-0 w-max h-max p-[9px]  ">
-     <img src="/x.svg" alt="Close" className=" justify-ceter items-center flex w-[15px] h-[15px] object-cover" />
-    </button>
+    className="border-none text-white relative mr-0 right-0 w-max h-max p-[9px]  text-white/80 font-light hover:text-red-600">
+        remove
+     </button>
       
   </div>
 

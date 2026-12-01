@@ -6,12 +6,12 @@ const products =[
        {id: 3, name:"iPad",image:"/st3.png"},
           {id: 4, name:"Apple-watch",image:"/st4.png"},
             {id: 5, name:"vision-Pro",image:"/st5.png"},
-              {id: 6, name:"Air-Pods",image:"/six.png"},
-                {id: 7, name:"Airtags",image:"/seven.png"},
+              {id: 6, name:"Air-Pods",image:"/buds.png"},
+                {id: 7, name:"Airtags",image:"/tags.png"},
                   {id: 8, name:"AppleTV",image:"/eight.png"},
                   {id: 9, name:"homePod",image:"/nine.png"},
-                   {id: 10, name:"Accesories",image:"/ten.png"},
-                      {id: 11, name:"Apple gift card",image:"/11.png"},
+                   {id: 10, name:"Accesories",image:"/phone.png"},
+                      {id: 11, name:"Apple gift card",image:"/apple.png"},
 
 ]
 export default function Slide(){
@@ -60,13 +60,13 @@ if(containerRef.current){
 return(
     <div className="relative w-full top-[4rem]">
 <div ref={containerRef} className="slider-content">
-    {products.map((pic)=>(
+    {products.map((pic,index)=>(
      
 
         <div
         key={pic.id}
         className="content-items">
-        <img src={pic.image} className="item" />
+        <img src={pic.image} className={`item ${index === 9? "h-[4.8rem]":""}`} />
         <p className="item-info">{pic.name}</p>
         </div>
     ))}

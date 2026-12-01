@@ -60,7 +60,7 @@ const AddtoCart =(product,selectedColor )=>{
     {id:product.id,
         cartkey,
      name:product.name,
-     price:product.price,
+     tag:product.tag,
      category:product.category,
      image:product.image,
      selectedColor,
@@ -90,7 +90,7 @@ const removeCart =(cartkey)=>{
 
 const placeOrder=()=>{
     if(cart.length === 0)return null;
-    const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0)
+    const total = cart.reduce((sum,item) => sum + item.tag * item.quantity,0)
     const newOrder ={
         orderId:`ORD-${Date.now().toString().slice(-6)}`,
         createdAt:new Date().toLocaleString(),
@@ -102,7 +102,7 @@ const placeOrder=()=>{
     return newOrder
 }
 const cartCount = cart.reduce((sum,item) => sum + item.quantity, 0);
-const cartTotal = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+const cartTotal = cart.reduce((sum,item) => sum + item.tag * item.quantity, 0);
 
 return(
     <StoreContext

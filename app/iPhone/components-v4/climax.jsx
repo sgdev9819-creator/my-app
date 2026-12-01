@@ -117,7 +117,7 @@ return(
     key={index}
     className="flex flex-col relative gap-4 justify-center w-max h-auto "
     > 
-    <p className="text-[17px] w-max font-light  text-white/50">
+    <p className="text-[28px] w-max font-light  text-white/50">
         {items.name}
     </p>
      <ul
