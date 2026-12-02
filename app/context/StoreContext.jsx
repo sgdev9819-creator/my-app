@@ -74,14 +74,20 @@ const AddtoCart =(product,selectedColor )=>{
     })
     return true
 }
-const updateQuantity = (delta,cartkey)=>{
-setcart((prev) => {
- return prev.map((item)=> item.cartkey === cartkey ? {...item,quantity : item.quantity + delta} : item)
+//const updateQuantity = (delta,cartkey)=>{
+//setcart((prev) => {
+ //return prev.map((item)=> item.cartkey === cartkey ? {...item,quantity : item.quantity + delta} : item)
 
-.filter((item) => item.quantity > 0)
+//.filter((item) => item.quantity > 0)
+//}
+//)
+//}
+
+const updateQuantity = (id,num)=>{
+    const nextqty= Math.max(1,Number(num) || 1)
+    setcart((prev) => prev.map((item)=> item.id === id ? {...item,quantity:nextqty}:item))
 }
-)
-}
+
 const  totalItems = cart.reduce((sum,item) => sum +(item.quality || 1),0 )
 const removeCart =(cartkey)=>{
     setcart((prev)=> prev.filter((item) => item.cartkey !== cartkey))

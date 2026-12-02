@@ -25,7 +25,7 @@ const items = {
         },
 
       { 
-        images: ["#"], 
+        images: ["ab1.webp"], 
         imagesclass:"absolute top-0 left-0 w-full h-full",
         leble2: "AirPods 5", 
         classname:"spanClass",
@@ -33,7 +33,7 @@ const items = {
       },
 
       { 
-        images: ["#",], 
+        images: ["ab2.webp",], 
           classname:"spanClass1", 
           leble:"Everything's",
           leble1:"better together.",
@@ -85,7 +85,7 @@ const items = {
          info1:"for AirPods",
          price: "$24.95" },
 
-      { images: ["#", ],
+      { images: ["ab3.webp", ],
           classname:"spanClass", 
           leble2: "Crossbody Strap", 
           imagesclass:"absolute top-0 left-0 w-full h-full",
@@ -526,7 +526,7 @@ function ProductCard({ prod, activeMode }) {
               src={img}
               alt={prod.leble}
               onLoad={showButtons}
-              className="w-[150px] h-[234px] object-cover rounded-2xl p-[0.5rem]"
+              className="w-[150px] h-[234px] object-cover rounded-[22px] p-[0.5rem]"
             />
             </div>
           ))}

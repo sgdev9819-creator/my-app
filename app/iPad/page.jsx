@@ -81,9 +81,7 @@ Significant others.
     <Footer/>
 </div>
 
-<div className="absolute top-[277.4rem] mt-0 w-full justify-center items-center flex ">
-<Climax/>
-</div>
+
     <button className="absolucte top-[400rem] left-0 justify-center "> path</button>
     </div>
     )

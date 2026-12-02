@@ -173,7 +173,7 @@ return(
   `}
   
   >
-<img src="l-black.svg" alt="previouse" className="w-[15px] h-auto" />
+<img src="che4.svg" alt="previouse" className="w-[15px] h-auto" />
     </button>
 
 
@@ -186,7 +186,7 @@ className={`w-max rounded-full
       ${showRight?"opacity-100":"opacity-30"}
   `}
     >
-        <img src="g-black.svg" alt="next" className="w-[15px] h-auto"/>
+        <img src="che3.svg" alt="next" className="w-[15px] h-auto"/>
 
     </button>
 

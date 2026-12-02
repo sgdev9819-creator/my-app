@@ -134,6 +134,10 @@ return(
                         return(
 <button 
                         key={index}
+                        onClick={()=>{
+                            updateQuantity(item.id,num)
+                            setisdropdown(null)
+                        }}
                         className={`inline-flex justify-center backdrop-blur-[50px] items-center px-[1.5rem] py-[0.4rem]  w-[11px] h-[11px] lg:w-[20px] lg:h-[20px]   font-light text-white text-[12px] hover:bg-white/90 hover:text-black transition-colors ${
                             isSelected ? "bg-white/20":"bg-[rgba(19,19,19,0.90)]"
                         }`}>
@@ -162,7 +166,7 @@ return(
 
           <div className="flex flex-col relative left-[46%] w-[100px] font-light text-white justify-center items-center">
             <p className="text-[17px] ">
-                ${lineTotal}
+                ${item.tag}
             </p>
             <button
             onClick={()=> removeCart(item.cartkey)}

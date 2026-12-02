@@ -1,7 +1,10 @@
 "use client"
 
+import CartDropdown from "../cart/page"
+import SeartchDropdown from "../search/page"
 import Link from "next/link"
 import { useState } from "react"
+import {useStore} from "../context/StoreContext"
 const dropdownData = {
  Store:{
  leble:"Quick Links",
@@ -134,6 +137,10 @@ export default function MobileNavber(){
   const[isactiveLink,setisactiveLink]=useState(null)
   const[ismobile,setismobile]=useState(false)
    const[isoverlay,setisoverlay]=useState(false)
+     const[isSearchdrop,setisSearchdrop]=useState(false)
+    const[isbag,setisbag]=useState(false)
+
+         const{totalItems} = useStore()
  const navLinks = [
 
     {name:"Store",path:"Store"},
@@ -149,7 +156,7 @@ export default function MobileNavber(){
     {name:"Support",path:"Support"},
   ]
 
-
+ const handleClick = ((prev)=>!prev)
 
 const handleLinkClick = () => {
         setismobile((prev) => !prev);
@@ -167,7 +174,10 @@ return(
   <div className="lg:hidden flex w-full  h-full justify-center  flex absolute top-0 left-0 ">
 <nav 
  className="fixed w-full h-auto z-110">
-<div className={`fixed top-0 left-0 z-174  backdrop-blur-[28px] w-full h-[50px] justify-center items-center  flex flex-row ${ismobile? "bg-transparent":"bg-[rgba(19,19,19,0.8)]"}  `}>
+<div className={`fixed top-0 left-0 z-174  backdrop-blur-[28px] w-full h-[50px] justify-center items-center  flex flex-row ${ismobile? "bg-transparent":"bg-[rgba(19,19,19,0.8)]"}  
+${isbag? "bg-transparent":"bg-[rgba(19,19,19,0.8)]"}
+${isSearchdrop? "bg-transparent":"bg-[rgba(19,19,19,0.8)]"}
+`}>
 
 
 <div className={` lg:hidden absolute left-[0.9rem] z-110 ${ismobile? "invisible hidden":"visible flex"} `}>
@@ -175,8 +185,41 @@ return(
 </div>
 
 <div className={` lg:hidden flex-row items-center justify-center gap-[1.7rem] absolute right-[4rem] ${ismobile? "invisible hidden":"visible flex"}  `}>
-  <img src="search.svg" alt="" className="w-[20px] h-[20px] z-100" />
-  <img src="shop.svg" alt="" className="w-[20px] h-[20px] z-100"/>
+
+ <button 
+  onClick={()=> { 
+    setisbag(false)
+    setisactiveLink(null)
+      setisoverlay(false)
+      setisSearchdrop(handleClick)
+  }
+  }
+    onClose={()=> setisbag(false)}
+  className="border-none w-max h-max flex flex-row">
+      <img src="search.svg" alt="" className="w-[20px] h-[20px]" />
+  </button>
+
+    <button 
+  onClick={()=> { 
+    setisbag(handleClick)
+    setisactiveLink(null)
+      setisoverlay(false)
+      setisSearchdrop(false)
+  }
+  }
+    onClose={()=> setisbag(false)}
+  className="border-none w-max h-max flex flex-row">
+  <img src="shop.svg" alt="" className="w-[20px]  h-[20px]"/>
+
+
+  {totalItems > 0 &&(
+    <span className="w-[15px] h-[15px] p-[6px] lg:items-center lg:justify-center inline-flex text-black  text-[10px] rounded-full  z-50 bg-white  transition-all duration-300">
+{totalItems}
+    </span>
+  )
+  
+  }
+  </button>
 
 
 </div>
@@ -299,6 +342,24 @@ className={`text-[28px] text-white/80 font-light hover:text-white transition-col
 )}
 
 </div>
+
+<div className={`absolute top-0  mt-0 left-0 w-full bg-[rgb(19,19,19)] translate-all duration-500 ease-in-out norder-b norder-white/5  z-100 lg:block ${isbag?
+  "h-max opacity-100 visible  z-20":"h-0 opacity-0 invisible translate-all duration-500 "
+}
+
+`}
+onMouseLeave={()=> {
+    setisoverlay(false)
+    setisbag(false)}
+    }
+>
+<div className="max-w-[1084px] mx-auto px-14 py-17  bg-[rgb(19, 19, 19)] flex flex-row gap-20 animation-fadein z-100">
+  <CartDropdown/>
+</div>
+   
+</div>
+
+
 
 </nav>
 

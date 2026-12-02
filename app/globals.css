@@ -1229,6 +1229,9 @@ right: 0;
      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
      animation:Showvisible 0.5s ease forwards ;
 }
+.spanClass img{
+    border-radius: 22px;
+}
 .spanClass:hover{
     transform:scale(1.01);
 }
@@ -1243,6 +1246,10 @@ right: 0;
     border-radius: 21px;
      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
      animation:Showvisible 0.5s ease forwards ;
+}
+
+.spanClass1 img{
+    border-radius: 22px;
 }
 .spanClass1:hover{
     transform:scale(1.01);
