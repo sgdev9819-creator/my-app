@@ -103,14 +103,15 @@ return(
                 </button>
 
 </div>
-                <div className="cartScroll cart-1">
+                <div className="flex flex-col pb-[4rem] mt-[10rem] w-full h-max">
                     {cart.map((item,idx)=>{
                    const qty = Number(item.quantity || 1)
+                   
                    const lineTotal = ((Number(item.tag) || 0) * qty).toLocaleString(undefined,{
                     minimumFractionDigits:2,
                     maximumFractionDigits:2
                    })
-
+             const currentQty = Number(item.quantity) || 1
                 
                     return(
          <div 
@@ -119,12 +120,14 @@ return(
             <div className="flex flex-col relative gap-[8px] justify-center items-center">
 
                 <div className="shrink-0 flex object-contain relative ">
-                    <img src={item.image} alt={idx} className="w-[80px] h-[80px] lg:w-[150px] lg:h-[150px]  object-contain" />
+                    <img src={item.image} alt={idx} className="w-[80px] h-[80px] lg:w-[150px] lg:h-[150px]  object-contain rounded-[20px]" />
                 </div>
 
-                 <button
+                <button
                  onClick={ ()=> handledrop(item.id)}
-                 className="text-[12px] text-white/80 font-light flex flex-row justify-center items-center hover:text-white ">Select</button>
+                 className="text-[14px] text-white/80 font-light flex flex-row justify-center items-center hover:text-white ">
+                    Qty: {currentQty}
+                </button>
                 {isdropdown === item.id && (
                 
                 <div className={`${isdropdown ? "dropdown":"not-dropdown"}`}>
@@ -138,8 +141,8 @@ return(
                             updateQuantity(item.id,num)
                             setisdropdown(null)
                         }}
-                        className={`inline-flex justify-center backdrop-blur-[50px] items-center px-[1.5rem] py-[0.4rem]  w-[11px] h-[11px] lg:w-[20px] lg:h-[20px]   font-light text-white text-[12px] hover:bg-white/90 hover:text-black transition-colors ${
-                            isSelected ? "bg-white/20":"bg-[rgba(19,19,19,0.90)]"
+                        className={`inline-flex justify-center backdrop-blur-[120px] items-center px-[2rem] py-[0.7rem] rounded-[8px]  w-[11px] h-[11px] lg:w-[20px] lg:h-[20px]   font-light text-white text-[12px] hover:bg-[rgba(0,0,0,0.7)] transition-colors ${
+                            isSelected ? "bg-blue-700 hover:bg-blue-700":"bg-[rgb(19,19,19)] "
                         }`}>
                             {num}
                         </button>
@@ -166,7 +169,7 @@ return(
 
           <div className="flex flex-col relative left-[46%] w-[100px] font-light text-white justify-center items-center">
             <p className="text-[17px] ">
-                ${item.tag}
+                ${lineTotal}
             </p>
             <button
             onClick={()=> removeCart(item.cartkey)}
@@ -190,7 +193,7 @@ return(
                             <p>Free</p>
                             </div>
                             <div className="flex flex-row gap-[5px]   ">
-                                <p>Estimatex tax</p>
+                                <p>Estimated\ tax</p>
                                 <p>$0.00</p>
                                 </div>
                                 <div

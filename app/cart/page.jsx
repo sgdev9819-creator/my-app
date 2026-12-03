@@ -25,18 +25,24 @@ className="text-blue-400 text-[14px] font-light relative top-[0.5rem] hover:unde
         :(
             <div className="w-full flex flex-col relative gap-[2rem] ">
                 <div className="cartScroll">
-{cart.map((item)=>(
+{cart.map((item)=>{ 
+const qty = Number(item.quantity || 1)
+                   const lineTotal = ((Number(item.tag) || 0) * qty).toLocaleString(undefined,{
+                    minimumFractionDigits:2,
+                    maximumFractionDigits:2
+                   })
+return( 
 <div
 key={item.cartkey}
 className="w-full flex flex-row gap-4 shrink-0 border-b border-white/20  h-[60px] "
 >
-    <img src={item.image} alt={item.id} className="w-16 h-16 object-contain rounded-[2px] p-[0.5rem] relative" />
+    <img src={item.image} alt={item.id} className="w-16 h-16 object-contain rounded-[10px] p-[0.5rem] relative" />
     <div className="flex flex-row  gap-[50%] w-full ">
     <div className="flex flex-col gap-[14px] w-[300px] text-white/90 font-light "> 
       <h3 className="text-[15px] text-white font-normal">
         {item.name}
     </h3>
-      <p className="text-[12px]">${item.tag}</p>
+      <p className="text-[12px]">${lineTotal}</p>
     </div>
      <button
     onClick={()=> removeCart(item.cartkey)}
@@ -47,8 +53,8 @@ className="w-full flex flex-row gap-4 shrink-0 border-b border-white/20  h-[60px
   </div>
 
     </div>
-
-))}
+)
+})}
 </div>
 <Link
 href="/m-cart"

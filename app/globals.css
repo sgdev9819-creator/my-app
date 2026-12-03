@@ -299,19 +299,12 @@ transition: all 0.5s ease;
 }
 
 
-.cart-1{
-    margin-top: 10rem;
-   padding: 0px;
-    height: 30rem;
-   
-    
-}
 
 
 .dropdown{
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 3px;
     opacity: 1;
     visibility: visible;
     animation: reverse-view 0.5s ease forwards;
