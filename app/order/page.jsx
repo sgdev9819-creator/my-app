@@ -1,10 +1,13 @@
 "use client"
+
 import Link from "next/link"
 export default function Orderpage(){
 
     return(
-        <div className="relative top-[3rem] flex flex-col w-full ">
-            <h3 className="text-white font-normal text-[47px] ml-21 mt-5">
+        <div className="relative bg-black min-h-screen flex flex-col w-full ">
+           
+            <div className="relative top-[3rem] flex flex-col w-full ">
+                 <h3 className="text-white font-normal text-[47px] ml-21 mt-5">
                 Your order will be up soon...
             </h3>
             <Link href="/Mac"
@@ -12,6 +15,9 @@ export default function Orderpage(){
             >
             Contenue Shoping
             </Link>
+        </div>
+            
+          
         </div>
     )
 }

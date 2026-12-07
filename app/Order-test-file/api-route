@@ -1,0 +1,98 @@
+import { create } from "domain";
+import { NextResponse } from "next/server";
+import {Resend} from "resend"
+const resendApi = process.env.RESEND_API_KEY
+const resend = new Resend(resendApi)
+export async function POST(request) {
+    try{ 
+const body = await request.json()
+const {customer,items,summery} = body
+if(
+    !customer?.fullname?.trime() ||
+    !customer?.email?.trime() ||
+    !customer?.address?.trime() || 
+    !customer?.phone?.trime() 
+){
+return NextResponse.json(
+    {message:"Missing required contact or address details."},
+    {status:400}
+)
+}
+if(!Array.isArray(items) || items.length === 0){
+    return NextResponse.json(
+{message:"Cannot create order with empty cart"},
+{status:400}
+)
+}
+const orderId = `ORD-${Date.now().toString().slice(-6)}`
+const itemeLines = items
+.map((item)=>{
+    const name = item.name || item.title || "item"
+    const unitPrice = Number(item.tag) || 0
+    const qty = Number(item.quantity) || 1  
+    return `. ${name} (x${qty}) - $${(unitPrice * qty).toFixed(2)}`
+})
+.join("/n")
+const subtotal = Number(summery?.subtotal ?? 0)
+const estimatedTax = Number(summery.estimatedTax ?? 0)
+const total = Number(summery?.total ?? subtotal + estimatedTax)
+
+
+const {error} = await resend.emails.send({
+from:"order <onboarding@resend.dev>",
+to:"",
+replyto: customer.email,
+subject:`new order ${orderId} from ${customer.fullname}` ,
+text:[
+`ORDER ID:${orderId}`,
+`Created at ${new Date.now().toISOString()}`,
+"",
+"Customer details"
+`name:${customer.name}`,
+`Email:${customer.email}`
+,
+`Phone:${customer.phone}`,
+`Address:  ${customer.address}${customer.city?`, ${customer.city}`:""}`,
+customer.note ? `Notes: ${customer.note}`:"",
+"",
+"ITEM ORDERED",
+itemeLines,
+"",
+"ORDER SUMMERY",
+"",
+`Subtota:$${subtotal.toFixed(2)}`,
+`Delivery:free delivary and returns`,
+`Esttmated Tax: $${estimatedTax.toFixed(2)}`,
+`Total:$${total.toFixed}`
+]
+.filter(Boolean)
+.join("/n"),
+
+})
+if(error){
+    return NextResponse.json(
+        {message:"failed to sens order notification email"},
+        {status:500}
+
+    )
+}
+return NextResponse.json(
+    {ok:true,
+        orderId,customer,items,
+        summery:{
+            subtotal,estimatedTax,total
+        },
+     createAt:new Date().toISOString()
+    },{status:201}
+
+)
+    }catch(err){
+return NextResponse.json(
+    {message:"invalid request payload or server error customer",err},
+    {status:400}
+)
+
+    }
+
+    
+}

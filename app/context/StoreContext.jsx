@@ -7,7 +7,7 @@ export function StoreProvider({children}){
 
 const[cart,setcart]=useState([])
 const[isproducts,setisproduct]=useState([])
-const[isquery,setisquary]=useState("")
+
 const[orders,setorders]=useState([])
 const[hydrate,sethydrate]=useState(false)
 
@@ -61,6 +61,7 @@ const AddtoCart =(product,selectedColor )=>{
         cartkey,
      name:product.name,
      tag:product.tag,
+     path:product.path,
      category:product.category,
      image:product.image,
      selectedColor,
@@ -74,14 +75,6 @@ const AddtoCart =(product,selectedColor )=>{
     })
     return true
 }
-//const updateQuantity = (delta,cartkey)=>{
-//setcart((prev) => {
- //return prev.map((item)=> item.cartkey === cartkey ? {...item,quantity : item.quantity + delta} : item)
-
-//.filter((item) => item.quantity > 0)
-//}
-//)
-//}
 
 const updateQuantity = (id,num)=>{
     const nextqty= Math.max(1,Number(num) || 1)
@@ -120,6 +113,8 @@ value={{
     cartTotal,
     AddtoCart,
     removeCart,
+    setcart,
+    setorders,
     orders,
     placeOrder,
     totalItems,
@@ -141,6 +136,8 @@ const FallBackStore ={
     updateQuantity:()=>{},
     removeCart:()=>{},
     orders:[],
+    setorders: ()=> {},
+    setcart:()=>{},
     placeOrder:()=>{},
     totalItems:0,
 }
