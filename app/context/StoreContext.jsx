@@ -60,6 +60,7 @@ const AddtoCart =(product,selectedColor )=>{
     {id:product.id,
         cartkey,
      name:product.name,
+     classname:product.classname,
      tag:product.tag,
      path:product.path,
      category:product.category,
@@ -81,7 +82,7 @@ const updateQuantity = (id,num)=>{
     setcart((prev) => prev.map((item)=> item.id === id ? {...item,quantity:nextqty}:item))
 }
 
-const  totalItems = cart.reduce((sum,item) => sum +(item.quality || 1),0 )
+const  totalItems = cart.reduce((sum,item) => sum +(item.quantity || 1),0 )
 const removeCart =(cartkey)=>{
     setcart((prev)=> prev.filter((item) => item.cartkey !== cartkey))
 }

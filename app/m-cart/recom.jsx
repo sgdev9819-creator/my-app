@@ -52,7 +52,7 @@ if(containerRef.current){
 }
     }
     return(
-    <div className={`bg-black w-full h-auto flex flex-col relative top-[0rem] ${recommendedItems.length === 0 ? "py-[5rem] h-[400px]":"py-[3rem]"} `} >
+    <div className={`bg-black w-full h-auto flex flex-col relative top-[0rem]   ${recommendedItems.length === 0 ? "py-[5rem] h-[400px]":"py-[3rem]"} `} >
         <h3 className={` text-[33px] text-white font-light relative top-[1rem] left-[11.2rem] `}>
             You might also like
             </h3>

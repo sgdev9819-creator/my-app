@@ -4,12 +4,56 @@ import Footer from "./footer"
 import MobNavber from "./mobile-nav"
 import Navber from "./m-c-nav"
 import Recommendation from "./recom.jsx"
-import { useState } from "react"
+import { useState,useEffect,useRef } from "react"
 
 import {useStore} from "../context/StoreContext"
 export default function Mcart() {
+    const[showNav,setshowNav]=useState(false)
+        const[showNav1,setshowNav1]=useState(false)
     const[isdropdown,setisdropdown] = useState(null)
     const [isopen,setisopen] = useState(false)
+    const recomendationRef = useRef(null)
+
+    useEffect(()=>{
+      
+    
+   
+
+   // const observer = new IntersectionObserver(([entry])=>  {
+        
+     //  setshowNav(entry.isIntersecting)
+     //  console.log("entry about",entry.isIntersecting)
+     
+      
+   // },{  threshold: 0.1})
+
+   // observer.observe(target)
+    //return () => observer.disconnect()
+
+    const handleScroll =() =>{
+        const target = recomendationRef.current
+    if(!target) return
+
+    const rect = target.getBoundingClientRect()
+      const  inView = rect.top < window.innerHeight && rect.bottom > 0
+      setshowNav(inView)
+    }
+    handleScroll()
+    window.addEventListener("scroll", handleScroll,{passive: true})
+    return()=> window.removeEventListener("scroll", handleScroll)
+},[])
+ useEffect(()=>{
+    const handleShow1 =()=>{
+        if(window.scrollY > 300){
+          setshowNav1(true)
+        }else{
+   setshowNav1(false)
+        }
+    }
+    window.addEventListener('scroll',handleShow1)
+    return ()=> window.removeEventListener('scroll',handleShow1)
+},[])
+
 const{
     cart =[],
     cartTotal = 0,
@@ -38,7 +82,12 @@ if(cart.length === 0 && !confimation){
     return (
         <div className="relative flex flex-col w-full ">
 
-            <Navber/>
+           <div className="hidden lg:block absolute top-0 left-0 w-full z-50">
+    <Navber />
+</div>
+     <div className="block lg:hidden absolute top-0 left-0 w-full z-40">
+    <MobNavber/>
+</div>
 <div className="relative top-[3rem] flex justify-center items-center w-full h-[51px] bg-white/5 backdrop-blur-[10px] text-white font-light text-[12px] lg:text-[14px]">
     <p className="text-white/80">
        For every purchase made with Apple Pay at Apple, we’re donating $5 to the Global Fund’s fight to end AIDS. Through Dec. 4.⁺⁺
@@ -57,7 +106,7 @@ if(cart.length === 0 && !confimation){
             </p>
             <div className="flex flex-row gap-[1rem] relative top-[1.2rem]">
             <Link
-                href="/Mac"
+                href="#"
                 className="text-[17px] font-light text-white  justify-center items-center inline-flex  w-[320px]  h-[54px] py-[0.7rem] px-[2rem]  bg-blue-700 rounded-[15px] ">sign in</Link>
             <Link
                 href="/iPhone"
@@ -128,9 +177,11 @@ return(
     
     className={`relative flex w-full flex-col  h-auto ` }>
     {confimation && (
+        <div className={`w-full h-max justify-center items-center ${confimation? "opacity-100 visible flex ":
+  "opacity-0 invisible hidden"} `}>
         <div 
         role="status"
-        className="animation-slide-down fixed top-[3rem] z-[50] left-[33rem] w-[350px] h-[3rem]  gap-3.5 rounded-[22px] bg-white/5 px-6 py-4 shadow-xl backdrop-blur-[10px] text-white flex flex-row "
+        className="animation-slide-down fixed top-[3rem] z-[50]  w-[350px] h-[3rem]  gap-3.5 rounded-[22px] bg-white/5 px-6 py-4 shadow-xl backdrop-blur-[10px] text-white flex flex-row "
         >
             <div className={`flex flex-row gap-[3px] transition-all duration-1000 ${confimation? "cart-trxt  opacity-100 visible":"opacity-0 invisible"}`}>
                 <span className=" flex h-[18px] w-[18px] shrink-0 rounded-full border-1 inline-flex justify-center items-center border-[#34c759] text-[15px] font-light hover:border-green-100">
@@ -148,6 +199,7 @@ return(
                 </p>
             </div>
             </div>
+            </div>
     )
 
         }
@@ -159,8 +211,37 @@ return(
      <div className="block lg:hidden absolute top-0 left-0 w-full z-40">
     <MobNavber/>
 </div>
-
-
+<div className={`w-full h-max justify-center items-center ${showNav1? "opacity-100 visible flex ":
+  "opacity-0 invisible hidden"} `}>
+<div 
+        
+        className={`animation-slide-down fixed top-[0.4rem] lg:top-[3rem] r z-[50] w-[85%] lg:w-[400px] h-[3rem] border-1   px-10 justify-between items-center gap-8 rounded-[22px]  py-4 shadow-xl backdrop-blur-[10px] text-white flex flex-row transition-all duration-300  ${showNav1? "opacity-100 visible flex ":
+  "opacity-0 invisible hidden"}
+  ${showNav? " bg-black/90 text-black border-white/20":
+  "border-white/20 bg-white/5"}
+  ${confimation? "opacity-0 invisible  hidden":
+  "opacity-0 visible flex "}
+  `}
+        >
+            <div className={`flex flex-row gap-[5px]  transition-all duration-1000 relative ${showNav1? "cart-trxt  opacity-100 visible":"opacity-0 invisible"}  ${showNav1? " text-white ":
+  ""}`}>
+               <p className={`text-[14px] font-light  ${showNav1? "text-white/60":
+  "text-black/60"}`}>Bag total</p>
+             <p className="text-[14px] font-light  ">
+          ${fermentedTotal}
+                </p>
+            </div>
+            
+            <div className={`flex flex-row  transition-all duration-1000 relative ${showNav1? "cart-trxt  opacity-100 visible":"opacity-0 invisible"}`}>
+               
+                <button
+                  onClick={handleClick}
+                className="text-white font-light text-[12px] justify-center items-center inline-flex rounded-[22px] bg-blue-700 px-[1.2rem] py-[0.3rem] ">
+                 Check Out
+                </button>
+            </div>
+            </div>
+            </div>
 
        <div className="relative top-[6.5rem] flex flex-col gap-4 w-full justify-center items-center font-light text-white">
         <div className="flex flex-row gap-[5px]">
@@ -172,7 +253,7 @@ return(
                 </h2>
                 </div>
            <p className="text-[14px] lg:text-[17px] text-white ">
-                Free delivary and returns
+                Free delivery and returns
             </p>
                 <button 
                 onClick={handleClick}
@@ -267,18 +348,18 @@ return(
         </div>
         <span className="relative h-[1px] w-full bg-white/20 top-[0rem] z-[40]"></span>
         <div className="  flex flex-col gap-[1.3rem] relative text-[24px]  py-[2rem] bg-black top-[0rem] w-full text-white font-normal top-0">
-            <div className="flex flex-col relative w-[300px] ml-[65%] ">
-                    <div className="flex text-[24px]  flex-row justify-between w-[300px] ">
-                        <p className="text-[24px] text-white/60 ">Subtotal</p>
+            <div className="flex flex-col relative w-[300px] ml-[59%] lg:ml-[65%] ">
+                    <div className="flex text-[17px] lg:text-[24px]  flex-row justify-between w-[300px] ">
+                        <p className="text-[17px] lg:text-[24px] text-white/60 ">Subtotal</p>
                         <p className="">${fermentedTotal}</p>
                         </div>
-                        <div className="flex flex-row text-white/60 justify-between w-[300px] gap-[5px] text-[24px] ">
+                        <div className="flex flex-row text-white/60 justify-between w-[300px] gap-[5px] text-[17px] lg:text-[24px] ">
                             <p className=" w-[150px]">Shipping  </p>
                             <p className="text-white ">
                            Free
                             </p>
                             </div>
-                            <div className="flex flex-row gap-[5px] justify-between w-[300px] text-[24px] ">
+                            <div className="flex flex-row gap-[5px] justify-between w-[300px] text-[17px] lg:text-[24px] ">
                                 <p className="text-white/60  w-[150px]">Estimated tax</p>
                                 <p className="">$0.00</p>
                                 </div>
@@ -308,8 +389,16 @@ return(
 </div>
 <span className="w-full h-[1px] bg-white/20 relative "></span>
         </div>
-        
-<Recommendation/>
+
+
+
+        <section
+        ref={recomendationRef}
+        className="w-full h-full relative justify-center items-center">
+<Recommendation />
+</section>
+
+
 <span className="w-full h-[1px] bg-white/20 relative top-[0rem] "></span>
           <div className={`relative bg-black top-[0rem] w-full transition-all duration-500 ${isopen ? "h-auto pb-[2rem]":"h-[5.5rem]"}`}>
             <div className="relative left-[11.3rem] w-[72.8%]  h-max  flex flex-col  ">

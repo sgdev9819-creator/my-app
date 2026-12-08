@@ -39,13 +39,24 @@ import FooterCard from "./components-v9/footer-card-1"
 import FooterCard1 from "./components-v9/footer-card-2"
 export default function VisionPage(){
 const[showNav,setshowNav]=useState(false)
-
+const[showNav1,setshowNav1]=useState(false)
 useEffect(()=>{
     const handleShow =()=>{
         if(window.scrollY > 650){
           setshowNav(true)
         }else{
    setshowNav(false)
+        }
+    }
+    window.addEventListener('scroll',handleShow)
+    return ()=> window.removeEventListener('scroll',handleShow)
+})
+useEffect(()=>{
+    const handleShow =()=>{
+        if(window.scrollY > 20100){
+          setshowNav1(true)
+        }else{
+   setshowNav1(false)
         }
     }
     window.addEventListener('scroll',handleShow)
@@ -65,7 +76,10 @@ useEffect(()=>{
  text-white/80 flex flex-row  justify-center items-center font-light 
   transition-colors transition-transform duration-500  
   ${showNav? "opacity-100 visible translate-y-0 ":
-  "opacity-0 invinsible translate-y-[100%]"}`}>
+  "opacity-0 invisible translate-y-[100%]"}
+ 
+  
+  `}>
 
 <div className="absolute left-40 flex justify-center items-center">
  <h3 className="text-2xl  ">

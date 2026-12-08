@@ -208,9 +208,9 @@ className="no-underline text-[12px] text-white/90 z-200 justify-center items-cen
   <img src="shop.svg" alt="" className="w-[20px]  h-[20px]"/>
 
 
-  {totalItems > 0 &&(
-    <span className="w-[15px] h-[15px] p-[6px] lg:items-center lg:justify-center inline-flex text-black  text-[10px] rounded-full  z-50 bg-white  transition-all duration-300">
-{totalItems}
+    {totalItems > 0 &&(
+    <span className="w-[1.2rem] h-[1.2rem] p-[1px] lg:items-center lg:justify-center inline-flex text-white  text-[8px] rounded-full  z-50 bg-white/20  transition-all duration-300">
+{totalItems > 99 ? "99+": totalItems}
     </span>
   )
   
