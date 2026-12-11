@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 
-const resendApi = process.env.RESEND_API_KEY
-const resend = new Resend(resendApi)
 
 export async function POST(request) {
+   const resendApi = process.env.RESEND_API_KEY
+const resend = new Resend(resendApi)
+
   try {
     const body = await request.json()
     const { customer, items, summery } = body
