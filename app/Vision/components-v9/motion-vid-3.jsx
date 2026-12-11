@@ -59,7 +59,7 @@ const {scrollYProgress} =useScroll({
 })
 
 const overlayOpacity = useTransform(
-    scrollYProgress,[0,0.15,0.75,0.9],[0,0.6,0.6,0]
+    scrollYProgress,[0,0.8],[0.8,0]
 )
 
 
@@ -95,12 +95,12 @@ isplaying ? <img src="pause.svg" alt="Pause video" className="w-[15px] h-auto ob
 <div className="  font-light text-white w-full z-200 justify-center items-center absolute top-50 flex flex-col gap-1" >
 
 <p className="text-3xl ">
-    Entertainment
+    Photos and Videos
 </p>
        <h2 className="text-7xl ">
-        The Ultimate theater.
+        Be in the moment.
        </h2>
-       <h2 className="text-7xl ">Wherever you are</h2>
+       <h2 className="text-7xl ">All over again.</h2>
         </div>
   
     </div>

@@ -430,6 +430,60 @@ transition: all 0.5s ease;
     }
 }
 
+/* Order page */
+.input-filds{
+    width: 100%;
+    height: 2.3rem;
+    padding: 0.5rem;
+     z-index: 5;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.199);
+}
+
+.feild1{
+    border:none;
+}
+.input-fildst:focus-within{
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.801);
+}
+.input-filds:focus-within::placeholder {
+    position:absolute;
+   animation: moveit 0.2s ease forwards;
+}
+
+  @keyframes moveit{
+0%{
+   font-size: 10px;
+   top: 10px;
+}
+100%{
+   font-size: 11px;
+   top: 1px;
+   
+}
+  }
+
+.animation-palse{
+     animation: pulse 1s linear infinite ;
+}
+
+ @keyframes pulse{
+0%{
+   opacity: 0;
+     
+}
+100%{
+  opacity: 1;
+   
+}}
+
+
+
+
+
+
+
 /*Mac section*/
 .mac1{
      padding: 85px;
@@ -1487,7 +1541,13 @@ transition:all 0.6s ease;
     transform: scale(1.02);
    
 }
-
+.gridSUP{
+    display:grid; 
+    grid-template-columns: repeat(2,50px);
+    width: 100%;
+    justify-content: center;
+align-items: center;
+}
 .support-card{
 position:relative;
 width:310.9px;

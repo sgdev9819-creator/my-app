@@ -11,7 +11,7 @@ import SupportEplore from "./components-v7/support-explore"
 export default function SupportPage() {
 
     return(
-        <div className=" relative top-0 left-0 flex justify-center w-full">
+        <div className=" relative top-0 left-0 flex flex-col justify-center w-full">
 <SupportNav/>
 <div className="bg-black w-full h-[72.2rem] absolute top-0 left-0 justify-center items-center ">
     <div className="absolute top-24 justify-center items-center w-full h-max flex flex-col">

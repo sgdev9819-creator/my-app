@@ -50,7 +50,7 @@ return(
     onChange={(e)=>{setisquery(e.target.value)}}
      type="text" 
      placeholder="Search"
-     className="w-full text-white bg-transparent text-[24px] font-light placeholder-white/60 focus:outline-none" />
+     className="  input-filds feild1 w-full text-white bg-transparent  text-[24px] font-light placeholder-white/60 focus:outline-none" />
      </div>
      {isquery && ( 
         <button 

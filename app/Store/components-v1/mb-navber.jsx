@@ -1,7 +1,10 @@
 "use client"
 
+import CartDropdown from "../../cart/page"
+import SeartchDropdown from "../../search/page"
 import Link from "next/link"
 import { useState } from "react"
+import {useStore} from "../../context/StoreContext"
 const dropdownData = {
  Store:{
  leble:"Quick Links",
@@ -134,6 +137,10 @@ export default function MobileNavber(){
   const[isactiveLink,setisactiveLink]=useState(null)
   const[ismobile,setismobile]=useState(false)
    const[isoverlay,setisoverlay]=useState(false)
+     const[isSearchdrop,setisSearchdrop]=useState(false)
+    const[isbag,setisbag]=useState(false)
+
+         const{totalItems} = useStore()
  const navLinks = [
 
     {name:"Store",path:"Store"},
@@ -149,7 +156,7 @@ export default function MobileNavber(){
     {name:"Support",path:"Support"},
   ]
 
-
+ const handleClick = ((prev)=>!prev)
 
 const handleLinkClick = () => {
         setismobile((prev) => !prev);
@@ -166,8 +173,11 @@ setisactiveLink(null);
 return(
   <div className="lg:hidden flex w-full  h-full justify-center  flex absolute top-0 left-0 ">
 <nav 
- className="fixed w-full h-auto z-110">
-<div className={`fixed top-0 left-0 z-174  backdrop-blur-[28px] w-full h-[50px] justify-center items-center  flex flex-row ${ismobile? "bg-transparent":"bg-[rgba(19,19,19,0.8)]"}  `}>
+ className="absolute w-full h-auto z-110">
+<div className={`absolute top-0 left-0 z-174  backdrop-blur-[28px] w-full h-[50px] justify-center items-center  flex flex-row ${ismobile? "bg-transparent":"bg-[rgba(19,19,19,0.8)]"}  
+${isbag? "bg-transparent":"bg-[rgba(19,19,19,0.8)]"}
+${isSearchdrop? "bg-transparent":"bg-[rgba(19,19,19,0.8)]"}
+`}>
 
 
 <div className={` lg:hidden absolute left-[0.9rem] z-110 ${ismobile? "invisible hidden":"visible flex"} `}>
@@ -175,15 +185,53 @@ return(
 </div>
 
 <div className={` lg:hidden flex-row items-center justify-center gap-[1.7rem] absolute right-[4rem] ${ismobile? "invisible hidden":"visible flex"}  `}>
-  <img src="search.svg" alt="" className="w-[20px] h-[20px] z-100" />
-  <img src="shop.svg" alt="" className="w-[20px] h-[20px] z-100"/>
+
+ <button 
+  onClick={()=> { 
+    setisbag(false)
+    setisactiveLink(null)
+      setisoverlay(handleClick)
+      setisSearchdrop(handleClick)
+  }
+  }
+    onClose={()=> setisbag(false)}
+  className="border-none w-max h-max flex flex-row">
+      <img src="search.svg" alt="" className="w-[20px] h-[20px]" />
+  </button>
+
+    <button 
+  onClick={()=> { 
+    setisbag(handleClick)
+    setisactiveLink(null)
+      setisoverlay(handleClick)
+      setisSearchdrop(false)
+      setismobile(false)
+  }
+  }
+    onClose={()=> setisbag(false)}
+  className="border-none w-max h-max flex flex-row">
+  <img src="shop.svg" alt="" className="w-[20px]  h-[20px]"/>
+
+  {totalItems > 0 &&(
+    <span className="w-[1.2rem] h-[1.2rem] p-[1px] lg:items-center lg:justify-center inline-flex text-white  text-[8px] rounded-full  z-50 bg-white/20  transition-all duration-300">
+{totalItems > 99 ? "99+": totalItems}
+    </span>
+  )
+  
+  }
+  </button>
 
 
 </div>
 
 <div className={`absolute top-[1.2rem] right-[1rem] flex flex-col justify-center items-center cursor-pointer z-200 ${ismobile? "activemb":""}  `}
-onClick={handleLinkClick}
+onClick={()=>{
+  setisbag(false)
+  setisSearchdrop(false)
+  setismobile(handleClick)
+  setisSearchdrop(false)}
 
+}
 >
     <span className="w-[16px] h-[1px] bg-white block mb-1"></span>
     <span className="w-[16px] h-[1px] bg-white block mb-1"></span>
@@ -214,11 +262,11 @@ className={` mb-content no-underline text-[28px] text-white/80  w-full font-ligh
 </div>
 </div>
 
-<div className={` absolute lg:hidden top-0 left-0 w-full flex gap-[22px] bg-[rgba(19,19,19,0.96)] backdrop-blur-[28px] z-200  pb-[2rem] overflow-y-auto scrollbar-none transition-transform duration-500 ${isactiveLink ? "h-[100vh]  opacity-100 visible  z-180":"h-0 opacity-0 invinsible"
+<div className={` absolute lg:hidden top-0 left-0 w-full flex gap-[22px] bg-[rgba(19,19,19,0.96)] backdrop-blur-[28px] z-200  pb-[2rem] overflow-y-auto scrollbar-none transition-transform duration-500 ${isactiveLink ? "h-[100vh]  opacity-100 visible  z-180":"h-0 opacity-0 invisible"
 }`}
 
 >
-
+{isactiveLink && dropdownData[isactiveLink] &&(
 <div className={`absolute top-[1%] left-0  w-full flex flex-row justify-center items-center gap-[82%]  z-200`}>
    <button 
    onClick={handleLinkClicks}
@@ -228,11 +276,13 @@ className={` mb-content no-underline text-[28px] text-white/80  w-full font-ligh
     </button> 
 <button 
 onClick={handleAll}
-className=" border-none  w-max p-[0.5rem] z-200  text-white ">
+className={` border-none  w-max p-[0.5rem] z-200  text-white  ${isbag ? "opacity-0 hidden invisible":"opacity-100 visible flex"}
+ ${isSearchdrop ? "opacity-0 hidden":"opacity-100 flex"}`}>
  <img src="/x.svg" alt="Close" className=" w-[17px] h-[17px] object-cover" />
 </button>
 
 </div>
+)}
 
 {isactiveLink && dropdownData[isactiveLink] &&(
 <div className={` mbnavcon`}>
@@ -299,12 +349,46 @@ className={`text-[28px] text-white/80 font-light hover:text-white transition-col
 )}
 
 </div>
+{isbag && (
+<div className={`absolute top-0  mt-0 left-0 w-full bg-[rgb(19,19,19)] translate-all duration-500 ease-in-out norder-b norder-white/5  z-100 lg:block ${isbag?
+  "h-max opacity-100 visible  z-20":"h-0 opacity-0 invisible translate-all duration-500 "
+}
 
+`}
+
+>
+<div className="max-w-[1084px] mx-auto px-14 py-17  bg-[rgb(19, 19, 19)] flex flex-row gap-20 animation-fadein z-100">
+  <CartDropdown/>
+</div>
+   
+</div>
+
+)}
+{isSearchdrop && (
+<div className={`absolute top-0  mt-0 left-0 w-full bg-[rgb(19,19,19)] translate-all duration-500 ease-in-out norder-b norder-white/5  z-100 lg:block ${isSearchdrop?
+  "h-max opacity-100 visible  z-20":"h-0 opacity-0 invisible translate-all duration-500 "
+}
+
+`}
+>
+<div className="max-w-[1084px] mx-auto px-14 py-17  bg-[rgb(19, 19, 19)] flex flex-row gap-20 animation-fadein z-100">
+  <SeartchDropdown isSearchdrop={isSearchdrop} setisSearchdrop ={setisSearchdrop} />
+</div>
+   
+</div>
+)}
 </nav>
 
 
-<div className={`fixed top-0 left-0 inset-0 bg-black/70 backdrop-blur-[16px] overflow-hidden 
-    ${isoverlay? "opacity-100 visible z-100 ":" opacity-0 invisible z-0" }`}></div>
+<div
+onClick={()=> {
+  setisoverlay(false)
+  setisSearchdrop(false)
+  setisbag(false)}}
+className={`fixed top-0 left-0 inset-0 bg-black/70 backdrop-blur-[16px] overflow-hidden 
+    ${isoverlay? "opacity-100 visible z-100 ":" opacity-0 invisible z-0" }
+    
+    `}></div>
 
 </div>
 

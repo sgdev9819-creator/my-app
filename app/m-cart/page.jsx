@@ -6,13 +6,16 @@ import Navber from "./m-c-nav"
 import Recommendation from "./recom.jsx"
 import { useState,useEffect,useRef } from "react"
 
+
 import {useStore} from "../context/StoreContext"
 export default function Mcart() {
     const[showNav,setshowNav]=useState(false)
         const[showNav1,setshowNav1]=useState(false)
     const[isdropdown,setisdropdown] = useState(null)
     const [isopen,setisopen] = useState(false)
+     const { totalItems, hydrate} = useStore()
     const recomendationRef = useRef(null)
+
 
     useEffect(()=>{
       
@@ -68,6 +71,10 @@ const fermentedTotal = (Number(cartTotal) || 0).toLocaleString(undefined,{
     maximumFractionDigits:2
 
 })
+  if(!hydrate){ return (
+    <div className="w-full min-h-screen bg-black"></div>
+  )
+  }
 const  handleClick = () =>{
     setconfimation(true)
     setTimeout(() => setconfimation(false),4000);
@@ -176,33 +183,7 @@ return(
     <div
     
     className={`relative flex w-full flex-col  h-auto ` }>
-    {confimation && (
-        <div className={`w-full h-max justify-center items-center ${confimation? "opacity-100 visible flex ":
-  "opacity-0 invisible hidden"} `}>
-        <div 
-        role="status"
-        className="animation-slide-down fixed top-[3rem] z-[50]  w-[350px] h-[3rem]  gap-3.5 rounded-[22px] bg-white/5 px-6 py-4 shadow-xl backdrop-blur-[10px] text-white flex flex-row "
-        >
-            <div className={`flex flex-row gap-[3px] transition-all duration-1000 ${confimation? "cart-trxt  opacity-100 visible":"opacity-0 invisible"}`}>
-                <span className=" flex h-[18px] w-[18px] shrink-0 rounded-full border-1 inline-flex justify-center items-center border-[#34c759] text-[15px] font-light hover:border-green-100">
-                    <img src="/check.svg" className="w-[10px] h-[10px] object-contain inline-flex"/>
-            </span>
-             <p className="text-[14px] font-light ">
-        Checkout Ready
-                </p>
-            </div>
-            
-            <div className={`flex flex-row  transition-all duration-1000 ${confimation? "cart-trxt  opacity-100 visible":"opacity-0 invisible"}`}>
-               
-                <p className="text-white font-light text-[14px] white/90">
-             Bag total: ${fermentedTotal}
-                </p>
-            </div>
-            </div>
-            </div>
-    )
-
-        }
+    
 
         <div className="flex flex-col w-full px-[20px]  lg:px-[178px] relative bg-black  ">
 <div className="hidden lg:block absolute top-0 left-0 w-full z-50">
@@ -255,11 +236,11 @@ return(
            <p className="text-[14px] lg:text-[17px] text-white ">
                 Free delivery and returns
             </p>
-                <button 
-                onClick={handleClick}
+                <Link 
+               href="/order"
                 className="px-[2rem] py-[0.7rem] inline-flex justify-center items-center  text-[14px]  lg:text-[17px] text-white bg-blue-700 relative rounded-[22px]">
                     Check Out
-                </button>
+                </Link>
 
 </div>
                 <div className="flex flex-col pb-[9rem] mt-[10rem] w-full h-max">
@@ -363,13 +344,29 @@ return(
                                 <p className="text-white/60  w-[150px]">Estimated tax</p>
                                 <p className="">$0.00</p>
                                 </div>
+                                                                 <span className="relative h-[1px] w-full bg-white/20 top-[1rem] z-[40]"></span>
+                              <div className="mt-[1rem] py-[0.7rem] flex flex-row text-white items-center justify-between text-[17px] w-full lg:text-[28px] lg:w-full">
+            <div className="flex flex-row gap-[6px]">
+              <button type="button" className="border-hidden pointer text-white/60">
+                Total
+              </button>
+              {totalItems > 0 && (
+                <span className="lg:items-center lg:justify-center inline-flex text-white z-50 transition-all duration-300">
+                  {` (${totalItems > 99 ? "99+" : totalItems})`}
+                </span>
+              )}
+            </div>
+
+            <p>${fermentedTotal}</p>
+          </div>
+                                
                                 <div
                                  className="bg-blue-700 px-[2rem] mt-[1.5rem] py-[0.7rem] rounded-[22px] inline-flex text-white items-center justify-center text-[14px] w-full lg:text-[17px] lg:w-[310px]">
-                                 <button 
-                                 onClick={handleClick}
+                                 <Link 
+                                 href="/order"
                                  className="border-hidden pointer ">
                                      Check Out 
-                                 </button>
+                                 </Link>
                                     </div>
                                 </div>
                             </div>

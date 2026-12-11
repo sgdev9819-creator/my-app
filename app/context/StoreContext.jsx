@@ -28,10 +28,12 @@ useEffect(()=>{
         const savedorder = localStorage.getItem("apple-order")
          if(savedcart) setcart(JSON.parse(savedcart))
              if(savedorder) setorders(JSON.parse(savedorder))
-        }catch (err){
+              } catch (err){
     console.log("Storage failed:",err)
-        }
-sethydrate(true)
+        }finally{
+            sethydrate(true)
+    }
+
     }
     initStore()
 },[])
@@ -49,10 +51,19 @@ localStorage.setItem("apple-order",JSON.stringify(orders))
 const AddtoCart =(product,selectedColor )=>{
     if(!product?.id )return
     const cartkey =`${product.id}::${selectedColor}`
+    const AddedAt = new Date().toLocaleString([],{
+   
+    weekday:"long",
+    year:"numeric",
+     month:"long",
+day:"numeric",
+
+
+})
     setcart((prev)=>{
   const existing =prev.find((item)=> item.cartkey === cartkey)
   if(existing){
-    return prev.map((item)=> item.cartkey === cartkey ? {...item, quantity: item.quantity + 1}:item )
+    return prev.map((item)=> item.cartkey === cartkey ? {...item, quantity: item.quantity + 1,AddedAt}:item )
   }
 
   return [
@@ -67,6 +78,7 @@ const AddtoCart =(product,selectedColor )=>{
      image:product.image,
      selectedColor,
      quantity:1,
+     AddedAt,
 
 
     }
@@ -101,6 +113,11 @@ const placeOrder=()=>{
     setcart([])
     return newOrder
 }
+
+
+
+
+
 const cartCount = cart.reduce((sum,item) => sum + item.quantity, 0);
 const cartTotal = cart.reduce((sum,item) => sum + item.tag * item.quantity, 0);
 
@@ -117,6 +134,7 @@ value={{
     setcart,
     setorders,
     orders,
+    hydrate,
     placeOrder,
     totalItems,
 
